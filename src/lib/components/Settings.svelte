@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { saveSettings, settings } from "$lib/state/settings.svelte";
 
-	let { isOpen = $bindable() }: { isOpen: boolean } = $props();
+	let { isOpen = $bindable(false) }: { isOpen?: boolean } = $props();
 
 	const	newSettings = $state({ ...settings });
 
