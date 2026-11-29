@@ -65,6 +65,7 @@
 
 			.period {
 				order: 1;
+				flex-grow: 1;
 				margin-left: unset
 			}
 

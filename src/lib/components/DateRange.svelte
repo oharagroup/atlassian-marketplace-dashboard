@@ -1,7 +1,13 @@
 <script lang="ts">
-	import { dateRange } from "$lib/state/date-range.svelte";
+	import { type DateRange, dateRange, lastMonth, thisFinancialYear, thisMonth, yesterday } from "$lib/state/date-range.svelte";
 
-	const newDateRange = $state({ ...dateRange });
+	const presets: { label: string; range: () => DateRange }[] = [
+		{ label: "Yesterday", range: yesterday },
+		{ label: "This month", range: thisMonth },
+		{ label: "Last month", range: lastMonth },
+		{ label: "This year", range: thisFinancialYear },
+	],
+		newDateRange = $state({ ...dateRange });
 
 	function updateStart(start: string): void {
 		newDateRange.start = start;
@@ -20,6 +26,11 @@
 	function onclick(): void {
 		Object.assign(dateRange, newDateRange);
 	}
+
+	function selectPreset(range: () => DateRange): void {
+		Object.assign(newDateRange, range());
+		onclick();
+	}
 </script>
 
 <form>
@@ -32,6 +43,11 @@
 		<input type="date" bind:value={(): string => newDateRange.end, updateEnd}/>
 	</label>
 	<button {onclick} type="button">Go</button>
+	<div class="presets">
+		{#each presets as { label, range } (label)}
+			<button onclick={(): void => selectPreset(range)} type="button">{label}</button>
+		{/each}
+	</div>
 </form>
 
 <style>
@@ -58,7 +74,7 @@
 			}
 		}
 
-		button {
+		> button {
 			border: 1px solid var(--border-secondary);
 			border-radius: 0.5rem;
 			padding: 0.34rem;
@@ -67,11 +83,28 @@
 			margin-left: auto;
 			color: var(--text-primary);
 		}
+
+		.presets {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 0.4rem;
+
+			button {
+				border: 1px solid var(--border-secondary);
+				border-radius: 0.5rem;
+				padding: 0.25rem 0.5rem;
+				font-size: 0.85rem;
+				color: var(--text-secondary);
+				background: transparent;
+			}
+		}
 	}
 
 	@media (max-width: 768px) {
 		form {
-			flex-direction: row;
+			display: grid;
+			grid-template-columns: repeat(3, auto) 1fr;
+			flex-grow: 1;
 			gap: 0.4rem;
 
 			label {
@@ -89,8 +122,14 @@
 				}
 			}
 
-			button {
+			> button {
 				min-width: 2.5rem;
+				margin-left: 0;
+			}
+
+			.presets {
+				grid-column: 1 / -1;
+				grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
 			}
 		}
 	}
