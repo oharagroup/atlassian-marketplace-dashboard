@@ -91,9 +91,9 @@
 
 			button {
 				border: 1px solid var(--border-secondary);
-				border-radius: 0.5rem;
+				border-radius: 999px;
 				padding: 0.25rem 0.5rem;
-				font-size: 0.85rem;
+				font-size: 0.75rem;
 				color: var(--text-secondary);
 				background: transparent;
 			}
@@ -129,7 +129,11 @@
 
 			.presets {
 				grid-column: 1 / -1;
-				grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+				grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+
+				button {
+					padding-inline: 0.2rem;
+				}
 			}
 		}
 	}
